@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gabriel & Yasmin 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;          /* mobile: começa de cima */
+      justify-content: center;
+      padding: 16px 12px 24px;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(255, 77, 109, 0.25), transparent 55%),
+        radial-gradient(circle at 90% 100%, rgba(173, 101, 255, 0.25), transparent 55%),
+        radial-gradient(circle at 50% 120%, #0b0515, #050308);
+      color: #f7ecff;
+      position: relative;
+      overflow-x: hidden;               /* só bloqueia horizontal */
+      overflow-y: auto;                 /* permite scroll vertical */
+    }
+
+    @media (min-width: 768px) {
+      body {
+        align-items: center;            /* em tela grande, centraliza */
+      }
+    }
+
+    /* Corações de fundo */
+    body::before,
+    body::after {
+      content: "❤ ❤ ❤";
+      position: fixed;
+      font-size: 1.4rem;
+      color: rgba(255, 192, 203, 0.2);
+      pointer-events: none;
+      filter: blur(0.4px);
+    }
+
+    body::before {
+      top: 18%;
+      left: 8%;
+    }
+
+    body::after {
+      bottom: 12%;
+      right: 10%;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(255, 77, 109, 0.25), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(151, 117, 250, 0.18), transparent 55%),
+                  rgba(11, 6, 22, 0.96);
+      border-radius: 24px;
+      padding: 18px 16px;
+      max-width: 900px;
+      width: 100%;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 192, 203, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      backdrop-filter: blur(16px);
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: 26px 24px;
+        flex-direction: row;
+        gap: 24px;
+      }
+
+      .card > section:first-child {
+        flex: 1.1;
+      }
+
+      .card > .photos-wrapper {
+        flex: 0.9;
+      }
+    }
+
+    .header {
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #ff99c8;
+      margin-bottom: 6px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .subtitle::before {
+      content: "❤";
+      font-size: 0.9rem;
+      animation: pulse 1.4s infinite;
+      transform-origin: center;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50%      { transform: scale(1.22); opacity: 1; }
+    }
+
+    .title {
+      font-size: clamp(1.7rem, 6vw, 2.1rem);
+      font-weight: 700;
+      color: #ffe6ff;
+    }
+
+    .title span {
+      color: #ff4d6d;
+      text-shadow: 0 0 14px rgba(255, 77, 109, 0.65);
+    }
+
+    .timer-box {
+      margin-top: 14px;
+      background: linear-gradient(90deg, rgba(255, 77, 109, 0.18), rgba(158, 108, 255, 0.18));
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      border: 1px solid rgba(255, 192, 203, 0.35);
+    }
+
+    .timer-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #ffd6e8;
+    }
+
+    .timer-values {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .timer-pill {
+      background: rgba(14, 5, 30, 0.98);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      border: 1px solid rgba(255, 192, 203, 0.45);
+      box-shadow: 0 0 10px rgba(255, 77, 109, 0.25);
+      white-space: nowrap;
+    }
+
+    .since {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: #d9c6ff;
+    }
+
+    .since span {
+      color: #ffafcc;
+      font-weight: 600;
+    }
+
+    .message {
+      margin-top: 18px;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #f3e7ff;
+    }
+
+    .highlight {
+      font-weight: 600;
+      color: #ffafcc;
+    }
+
+    .quote {
+      margin-top: 14px;
+      font-size: 0.86rem;
+      font-style: italic;
+      color: #cbb4ff;
+      border-left: 2px solid rgba(255, 192, 203, 0.6);
+      padding-left: 10px;
+    }
+
+    .photos-wrapper {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      background: radial-gradient(circle at top, #2a163f, #09020f);
+      min-height: 260px;
+      border: 1px solid rgba(255, 192, 203, 0.3);
+    }
+
+    .photos-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      position: absolute;
+      inset: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .photos-wrapper img.active {
+      opacity: 1;
+      position: relative;
+    }
+
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.65), transparent 45%);
+      pointer-events: none;
+    }
+
+    .photos-footer {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      font-size: 0.8rem;
+      z-index: 2;
+    }
+
+    .names {
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px rgba(0,0,0,0.7);
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.6);
+      opacity: 0.6;
+      box-shadow: 0 0 6px rgba(0,0,0,0.6);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .dot.active {
+      opacity: 1;
+      transform: scale(1.3);
+      background: #ffafcc;
+      box-shadow: 0 0 10px rgba(255, 175, 204, 0.8);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <!-- Lado esquerdo: texto + contador -->
+    <section>
+      <header class="header">
+        <div class="subtitle">Nosso cantinho</div>
+        <h1 class="title"><span>Gabriel</span> & <span>Yasmin</span> 💞</h1>
+      </header>
+
+      <div class="timer-box">
+        <div class="timer-label">Estamos juntos há:</div>
+        <div class="timer-values" id="timer"></div>
+      </div>
+
+      <p class="since">
+        Desde <span id="since-date">08/10</span> 💘
+      </p>
+
+      <p class="message">
+        Cada foto aqui é um pedacinho da nossa história, um momento congelado no tempo que mostra
+        o quanto <span class="highlight">a gente combina</span>. 
+        Que este cantinho seja um lembrete de que, desde o dia em que tudo começou, meu lugar
+        favorito no mundo é ao seu lado.
+      </p>
+
+      <p class="quote">
+        "Se eu pudesse escolher de novo, escolheria você todas as vezes." 💫
+      </p>
+    </section>
+
+    <!-- Lado direito: slideshow de fotos -->
+    <section class="photos-wrapper">
+      <img src="fotos/foto1.jpeg" alt="Foto 1 do casal" class="active" />
+      <img src="fotos/foto2.jpeg" alt="Foto 2 do casal" />
+      <img src="fotos/foto3.png" alt="Foto 3 do casal" />
+      <img src="fotos/foto4.jpeg" alt="Foto 4 do casal" />
+      <img src="fotos/foto5.jpeg" alt="Foto 5 do casal" />
+      <img src="fotos/foto6.jpeg" alt="Foto 6 do casal" />
+
+      <div class="photo-overlay"></div>
+
+      <div class="photos-footer">
+        <div class="names">Gabriel & Yasmin</div>
+        <div class="dots" id="dots"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 1) DATA DO NAMORO – ajusta aqui se precisar trocar o ano
+    // new Date(ANO, MES-1, DIA, HORA, MINUTO, SEGUNDO)
+    const startDate = new Date(2025, 9, 8, 0, 0, 0); // 08/10/2025
+
+    const sinceDateSpan = document.getElementById("since-date");
+    const dia = String(startDate.getDate()).padStart(2, "0");
+    const mes = String(startDate.getMonth() + 1).padStart(2, "0");
+    const ano = startDate.getFullYear();
+    sinceDateSpan.textContent = `${dia}/${mes}/${ano}`;
+
+    // 2) CONTADOR
+    const timerContainer = document.getElementById("timer");
+
+    function atualizarContador() {
+      const agora = new Date();
+      const diffMs = agora - startDate;
+
+      if (diffMs < 0) {
+        timerContainer.textContent = "A data de início ainda não chegou 🙈";
+        return;
+      }
+
+      const totalSegundos = Math.floor(diffMs / 1000);
+      const dias = Math.floor(totalSegundos / (60 * 60 * 24));
+      const horas = Math.floor((totalSegundos % (60 * 60 * 24)) / (60 * 60));
+      const minutos = Math.floor((totalSegundos % (60 * 60)) / 60);
+      const segundos = totalSegundos % 60;
+
+      timerContainer.innerHTML = `
+        <span class="timer-pill">${dias} dias</span>
+        <span class="timer-pill">${horas} horas</span>
+        <span class="timer-pill">${minutos} minutos</span>
+        <span class="timer-pill">${segundos} segundos</span>
+      `;
+    }
+
+    atualizarContador();
+    setInterval(atualizarContador, 1000);
+
+    // 3) SLIDESHOW
+    const imagens = document.querySelectorAll(".photos-wrapper img");
+    const dotsContainer = document.getElementById("dots");
+    let indiceAtual = 0;
+
+    imagens.forEach((_, index) => {
+      const dot = document.createElement("div");
+      dot.classList.add("dot");
+      if (index === 0) dot.classList.add("active");
+      dot.addEventListener("click", () => mostrarImagem(index));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = dotsContainer.querySelectorAll(".dot");
+
+    function mostrarImagem(index) {
+      imagens[indiceAtual].classList.remove("active");
+      dots[indiceAtual].classList.remove("active");
+
+      indiceAtual = index;
+
+      imagens[indiceAtual].classList.add("active");
+      dots[indiceAtual].classList.add("active");
+    }
+
+    function proximaImagem() {
+      const proximo = (indiceAtual + 1) % imagens.length;
+      mostrarImagem(proximo);
+    }
+
+    setInterval(proximaImagem, 7000);
+  </script>
+</body>
+</html>
